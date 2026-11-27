@@ -1,0 +1,29 @@
+﻿# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+appsettings.Development.json
+
+# Node / React
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# Playwright
+playwright-report/
+test-results/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
