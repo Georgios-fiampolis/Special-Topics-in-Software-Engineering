@@ -1,0 +1,34 @@
+﻿using HotelChain.Application.Interfaces;
+using HotelChain.Domain.Entities;
+using HotelChain.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
+
+namespace HotelChain.Infrastructure.Repositories;
+
+public class UserRepository : IUserRepository
+{
+    private readonly AppDbContext _context;
+
+    public UserRepository(AppDbContext context)
+    {
+        _context = context;
+    }
+
+    public Task<User?> GetByIdAsync(int id) =>
+        _context.Users.FirstOrDefaultAsync(u => u.Id == id);
+
+    public Task<User?> GetByEmailAsync(string email) =>
+        _context.Users.FirstOrDefaultAsync(u => u.Email == email);
+
+    public Task<User?> GetByUsernameAsync(string username) =>
+        _context.Users.FirstOrDefaultAsync(u => u.Username == username);
+
+    public Task<bool> ExistsByEmailOrUsernameAsync(string email, string username) =>
+        _context.Users.AnyAsync(u => u.Email == email || u.Username == username);
+
+    public async Task AddAsync(User user)
+    {
+        _context.Users.Add(user);
+        await _context.SaveChangesAsync();
+    }
+}
