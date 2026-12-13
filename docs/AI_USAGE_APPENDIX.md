@@ -1,30 +1,26 @@
-﻿# AI Usage Appendix
+﻿# Appendix: AI Tool Usage & Verification Log
 
-## 1. Tools Used
-* **Gemini:** Architecture design, Scrum sprint roadmap generation, repository/CI setup guidance, and User Story refinement.
-* *(Add additional tools as used: e.g., GitHub Copilot, Claude Code, Codex, Cursor)*
+## Tools Used
+* **Gemini (LLM Assistant):** Used for sprint roadmap structuring, .NET 10 / EF Core boilerplate scaffolding, xUnit + Testcontainers test templates, and troubleshooting environment configuration issues.
 
-## 2. Purpose of Usage
-* Project planning & 15-day Scrum roadmap structuring
-* Three-tier architecture & database schema design
-* Repository governance & CI/CD pipeline scaffolding
-* *(Update across sprints: code scaffolding, unit/integration test generation, debugging, documentation)*
+---
 
-## 3. Representative Prompts (5-10 Total Across Project)
+## Representative Prompts & Verification Log
 
-### Prompt 1 - Sprint Roadmap & System Architecture
-* **Prompt Summary:** Provided course guidelines (`seng_instructions_2026_27_AI_Scrum_revised.pdf`) and project topic (hotel chain room reservations with C#, .NET ORM, ReactJS, SQL) and requested a 6-sprint execution plan without generating application code prematurely.
-* **Accepted / Modified / Rejected:**
-  * *Accepted:* Three-tier architecture (`Api`, `Application`, `Domain`, `Infrastructure`), 5 core entities (`User`, `Hotel`, `RoomType`, `Room`, `Reservation`), 5 business rules, and 15-day sprint cadence.
-  * *Modified:* Adapted database engine from PostgreSQL/SQL Server recommendation to **MariaDB** to match existing teammate environment setup.
-* **Verification:** Cross-checked every proposed sprint artifact and architectural layer against Sections 2, 5, 7, 8, 10, 11, and 12 of the course specification PDF.
+### Prompt 1 — Solution Architecture & 6-Sprint Plan (Sprint 1)
+* **Prompt Summary:** *"Design a 6-sprint backend implementation plan in C# / .NET with MariaDB using layered architecture, automated tests, and Scrum report deliverables."*
+* **AI Output:** Proposed a 4-project solution (`Domain`, `Application`, `Infrastructure`, `Api`), 5 core entities, 5 domain business rules, and 15-day sprint milestones.
+* **Accepted / Modified / Rejected:** Accepted the 4-layer dependency structure and sprint breakdown; adjusted the MariaDB host port mapping from `3306` to `3307` after encountering a local port binding conflict on Windows.
+* **Verification:** Verified project references and compilation via `dotnet build` and confirmed MariaDB connectivity on port `3307`.
 
-## 4. Verification Process
-* All AI-generated configuration files (`docker-compose.yml`, `ci.yml`, `.gitignore`) were inspected line-by-line before committing.
-* Automated tests (xUnit + Testcontainers + Playwright) and peer Pull Request reviews serve as mandatory gates before merging any AI-assisted code into `main`.
+### Prompt 2 — EF Core MariaDB Setup & JWT Authentication Scaffolding (Sprint 1)
+* **Prompt Summary:** *"Generate the EF Core AppDbContext, MariaDB migrations, BCrypt/JWT authentication service, and Testcontainers integration tests for US-01 and US-02."*
+* **AI Output:** Generated `AppDbContext`, `DbSeeder`, `AuthService`, `AuthController`, `AuthServiceTests`, and `CustomWebApplicationFactory` using `Testcontainers.MariaDb`.
+* **Bugs / Issues Caught & Fixed:** The generated `Program.cs` used `Microsoft.OpenApi.Models`, which failed to compile (`CS0234`) because the `.NET 10` webapi template pre-installed `Microsoft.AspNetCore.OpenApi` (v2). Removed `Microsoft.AspNetCore.OpenApi` so `Swashbuckle.AspNetCore` resolved cleanly.
+* **Verification:** Executed `dotnet ef database update` against MariaDB 11 and ran `dotnet test` (all 4 unit tests and 1 Testcontainers integration test passed, confirmed in GitHub Actions CI).
 
-## 5. Problems, Hallucinations & Inconsistencies Caught
-* *(Log specific issues caught during development.)*
+---
 
-## 6. Team Reflection
-* *(Complete in Sprint 6.)*
+## Team Reflection (Updated Incrementally)
+* **Where AI accelerated development:** Rapidly generating repetitive DTOs, Fluent API entity configurations, and xUnit/Testcontainers test fixtures saved significant setup time in Sprint 1.
+* **Where human review was essential:** Environment-specific issues (Docker port collisions, `.NET 10` NuGet transitive conflicts, and enforcing branch protection/PR review workflows) required manual diagnosis and verification against compiler and CI logs.
