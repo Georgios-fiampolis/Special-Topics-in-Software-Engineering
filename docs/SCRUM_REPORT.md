@@ -30,8 +30,8 @@ Establish the 3-tier .NET 10 backend and frontend repository structure, MariaDB 
   * **US-01:** `POST /api/auth/register` with BCrypt hashing and duplicate detection
   * **US-02:** `POST /api/auth/login` and `GET /api/auth/me` with JWT Bearer authentication
   * Automated Unit Tests (`AuthServiceTests`) and Testcontainers MariaDB Integration Tests (`AuthEndpointsTests`)
-* **Board Screenshot:** *(Save your Scrum board screenshot as `docs/images/sprint1-board.png` and verify the link below)*
-  _Screenshot to be added once PR #1 is approved and merged._
+* **Board Screenshot:**
+  ![Sprint 1 Board](images/sprint1-board.png)
 
 ### Sprint 1 Review
 * Demonstrated Swagger UI endpoints (`/api/health`, `/api/auth/register`, `/api/auth/login`, `/api/auth/me`) running against MariaDB 11.
