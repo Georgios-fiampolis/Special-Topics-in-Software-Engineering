@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddScoped<IHotelService, HotelService>();
         services.AddScoped<IRoomTypeService, RoomTypeService>();
         services.AddScoped<IRoomService, RoomService>();
+        services.AddScoped<IReservationService, ReservationService>();
         return services;
     }
 }
